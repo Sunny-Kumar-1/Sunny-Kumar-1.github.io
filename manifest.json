@@ -1,0 +1,17 @@
+{
+  "name": "Personal Introduction & Resume",
+  "short_name": "Resume",
+  "description": "Calm dual-theme personal introduction and resume website — Frieren Misty Sanctuary (Light) and Moonlit Blossom Citadel (Dark).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B132B",
+  "theme_color": "#FAFBFB",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
