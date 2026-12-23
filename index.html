@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Sunny Kumar — AI/ML Engineer | Python · Java · SQL. Computer Science at RCET Bhilai. Dual-theme portfolio with verified IBM, AWS & Postman badges, Kaggle Home Credit work, and MLOps pipelines." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" id="metaThemeColor" content="#FAFBFB" />
+
+  <!-- Open Graph / Link Preview -->
+  <meta property="og:title" content="Sunny Kumar — AI/ML Engineer | Python • Java • SQL" />
+  <meta property="og:description" content="Calm dual-theme portfolio featuring verified AWS, IBM & Postman credentials, Kaggle Home Credit work (0.74023), and reproducible MLOps pipelines." />
+  <meta property="og:type" content="profile" />
+  <meta name="twitter:card" content="summary" />
+
+  <title>Sunny Kumar — AI/ML Engineer | Python • Java • SQL</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Zero-flash theme initialization -->
+  <script>
+    (function () {
+      try {
+        var param = new URLSearchParams(window.location.search).get("theme");
+        var saved = localStorage.getItem("resume_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (param === "light" || param === "dark")
+          ? param
+          : (saved === "light" || saved === "dark" ? saved : (prefersDark ? "dark" : "light"));
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("metaThemeColor");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0B132B" : "#FAFBFB");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#intro">Skip to content</a>
+
+  <!-- Full-bleed atmospheric portrait backdrop (behind petals & all content) -->
+  <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true">
+    <div class="hero-backdrop-inner" id="heroBackdropInner">
+      <!-- LIGHT MODE: Frieren Misty Sanctuary (extended full-bleed horizon) -->
+      <div class="backdrop-scene backdrop-light">
+        <svg class="backdrop-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="frSkyBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FAFBFB"/>
+              <stop offset="38%" stop-color="#F0F5F6"/>
+              <stop offset="76%" stop-color="#E2ECEF"/>
+              <stop offset="100%" stop-color="#EDF3F4"/>
+            </linearGradient>
+            <radialGradient id="frSunHalo" cx="72%" cy="40%" r="36%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+              <stop offset="52%" stop-color="#EAF2F4" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#EAF2F4" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="frRidge1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8FAEB4" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#FAFBFB" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="frRidge2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5E8990" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#FAFBFB" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="1600" height="900" fill="url(#frSkyBg)"/>
+          <rect width="1600" height="900" fill="url(#frSunHalo)"/>
+
+          <!-- Extended rotating antique champagne geometric sigil (anchored right, unobstructed) -->
+          <g class="anim-spin-sigil" fill="none" stroke="#BFA97E">
+            <circle cx="1148" cy="368" r="240" stroke-width="1.05" opacity="0.44"/>
+            <circle cx="1148" cy="368" r="206" stroke-width="0.9" stroke-dasharray="4 9" opacity="0.48"/>
+            <circle cx="1148" cy="368" r="142" stroke-width="1.1" opacity="0.40"/>
+            <polygon points="1148,162 1326,471 970,471" stroke-width="0.95" opacity="0.30"/>
+            <polygon points="1148,574 1326,265 970,265" stroke-width="0.95" opacity="0.30"/>
+            <line x1="848" y1="368" x2="1448" y2="368" stroke-width="0.7" opacity="0.24"/>
+            <line x1="1148" y1="68" x2="1148" y2="668" stroke-width="0.7" opacity="0.24"/>
+          </g>
+
+          <!-- Delicate 4-point celestial star glints spanning the sky -->
+          <path class="anim-pulse-glow" d="M1148 326 Q1153 363 1190 368 Q1153 373 1148 410 Q1143 373 1106 368 Q1143 363 1148 326 Z" fill="#C7B084" opacity="0.88"/>
+          <path class="anim-pulse-glow" d="M846 206 Q849 224 867 227 Q849 230 846 248 Q843 230 825 227 Q843 224 846 206 Z" fill="#85A9AF" opacity="0.58"/>
+          <path d="M1458 184 Q1460.5 196 1472 198 Q1460.5 200 1458 212 Q1455.5 200 1444 198 Q1455.5 196 1458 184 Z" fill="#BFA97E" opacity="0.62"/>
+          <path d="M510 158 Q512 168 522 170 Q512 172 510 182 Q508 172 498 170 Q508 168 510 158 Z" fill="#9BB8BE" opacity="0.40"/>
+
+          <!-- Extended misty northern mountain range across full 1600px horizon -->
+          <g class="anim-drift-slow">
+            <path d="M-40 690 L140 540 L310 618 L510 510 L710 612 L880 492 L1068 584 L1238 456 L1426 576 L1640 486 L1640 900 L-40 900 Z" fill="url(#frRidge1)"/>
+          </g>
+          <path d="M0 742 L195 628 L398 708 L632 586 L836 694 L1018 564 L1212 666 L1402 544 L1600 648 L1600 900 L0 900 Z" fill="url(#frRidge2)"/>
+        </svg>
+      </div>
+
+      <!-- DARK MODE: Moonlit Blossom Citadel (extended full-bleed Wano night-inspired) -->
+      <div class="backdrop-scene backdrop-dark">
+        <svg class="backdrop-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mwSkyBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#081332"/>
+              <stop offset="44%" stop-color="#142C6A"/>
+              <stop offset="78%" stop-color="#284E9B"/>
+              <stop offset="100%" stop-color="#0B132B"/>
+            </linearGradient>
+            <radialGradient id="mwMoonHaloBg" cx="86%" cy="22%" r="28%">
+              <stop offset="0%" stop-color="#FFFCE8" stop-opacity="0.96"/>
+              <stop offset="18%" stop-color="#D4E8FF" stop-opacity="0.52"/>
+              <stop offset="48%" stop-color="#6EA0E8" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#6EA0E8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mwCitadelAura" cx="72%" cy="46%" r="32%">
+              <stop offset="0%" stop-color="#CFA0E8" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#CFA0E8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mwCloudBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D6E7FA" stop-opacity="0.86"/>
+              <stop offset="68%" stop-color="#87B1E4" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#3F67AE" stop-opacity="0.18"/>
+            </linearGradient>
+            <linearGradient id="mwWaterBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E8F6FF" stop-opacity="0.94"/>
+              <stop offset="62%" stop-color="#7CBCEB" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#4F89C8" stop-opacity="0.06"/>
+            </linearGradient>
+            <linearGradient id="mwCliffBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#24334E"/>
+              <stop offset="58%" stop-color="#14203A"/>
+              <stop offset="100%" stop-color="#0B132B"/>
+            </linearGradient>
+            <linearGradient id="mwBlossomBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F2CCFA"/>
+              <stop offset="55%" stop-color="#C98EDF"/>
+              <stop offset="100%" stop-color="#7F57A6"/>
+            </linearGradient>
+            <radialGradient id="mwMistBg" cx="72%" cy="84%" r="34%">
+              <stop offset="0%" stop-color="#B9D8F7" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#B9D8F7" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Full-bleed sapphire royal night sky -->
+          <rect width="1600" height="900" fill="url(#mwSkyBg)"/>
+          <rect class="anim-pulse-glow" width="1600" height="900" fill="url(#mwMoonHaloBg)"/>
+          <rect width="1600" height="900" fill="url(#mwCitadelAura)"/>
+
+          <!-- Radiant full moon (anchored right-top, unobstructed) -->
+          <circle cx="1378" cy="198" r="62" fill="#FFFDF0"/>
+
+          <!-- Subtle night stars extending across the full sky -->
+          <g fill="#EAF3FF" opacity="0.68">
+            <circle cx="140" cy="112" r="1.4"/><circle cx="290" cy="192" r="1.1"/><circle cx="468" cy="96" r="1.5"/>
+            <circle cx="642" cy="166" r="1.2"/><circle cx="792" cy="84" r="1.4"/><circle cx="948" cy="134" r="1.2"/>
+            <circle cx="1078" cy="72" r="1.5"/><circle cx="1222" cy="148" r="1.1"/><circle cx="1498" cy="110" r="1.4"/>
+            <circle cx="1528" cy="296" r="1.2"/><circle cx="586" cy="288" r="1.0"/><circle cx="372" cy="316" r="1.0"/>
+          </g>
+
+          <!-- Extended drifting moonlit clouds spanning edge-to-edge -->
+          <g class="anim-drift-slow" opacity="0.76">
+            <path d="M-40 162 Q86 112 204 146 Q304 172 396 122 Q480 82 574 134 L574 188 L-40 188 Z" fill="url(#mwCloudBg)" opacity="0.34"/>
+            <path d="M510 470 Q584 388 688 410 Q754 342 864 384 Q952 402 990 476 L510 476 Z" fill="url(#mwCloudBg)" opacity="0.62"/>
+          </g>
+          <g class="anim-drift-rev" opacity="0.78">
+            <path d="M1196 446 Q1282 372 1384 402 Q1458 332 1628 386 L1628 474 L1196 474 Z" fill="url(#mwCloudBg)" opacity="0.68"/>
+            <path d="M1268 278 Q1378 248 1502 278 Q1558 292 1620 318 L1268 318 Z" fill="#E3F0FC" opacity="0.44"/>
+            <path d="M26 520 Q154 446 286 488 Q386 438 518 504 L518 560 L26 560 Z" fill="url(#mwCloudBg)" opacity="0.26"/>
+          </g>
+
+          <!-- Distant far-left misty ridge continuing horizon seamlessly -->
+          <path d="M-20 900 L-20 652 Q168 584 328 638 Q484 548 674 622 L768 900 Z" fill="#102046" opacity="0.58"/>
+
+          <!-- Tall distant spire peak (anchored mid-right behind citadel) -->
+          <path d="M776 742 Q842 544 876 286 L898 152 Q902 88 910 88 Q918 88 922 152 L944 286 Q978 544 1044 742 Z" fill="#1C3774" opacity="0.62"/>
+          <path d="M876 286 L898 152 L910 88 L922 152 L942 286 L918 314 L902 274 Z" fill="#9BC3EE" opacity="0.18"/>
+
+          <!-- Left rocky cliff & distant five-story pagoda -->
+          <path d="M588 900 L608 626 Q664 536 716 566 L762 662 L858 686 L858 900 Z" fill="#122346" opacity="0.92"/>
+          <g transform="translate(744,492) scale(1.42)" fill="#13203B">
+            <rect x="21" y="0" width="2" height="22"/>
+            <path d="M8 26 Q22 22 36 26 L32 30 L12 30 Z"/><rect x="14" y="30" width="16" height="10"/>
+            <path d="M5 40 Q22 35 39 40 L35 44 L9 44 Z"/><rect x="12" y="44" width="20" height="11"/>
+            <path d="M2 55 Q22 49 42 55 L38 59 L6 59 Z"/><rect x="10" y="59" width="24" height="12"/>
+            <path d="M-2 71 Q22 65 46 71 L41 75 L3 75 Z"/><rect x="8" y="75" width="28" height="28"/>
+            <rect x="19" y="63" width="6" height="4" fill="#E2BE74" opacity="0.58"/>
+            <rect x="19" y="48" width="6" height="3" fill="#E2BE74" opacity="0.44"/>
+          </g>
+
+          <!-- Right craggy waterfall cliff extending cleanly past right edge -->
+          <path d="M1324 900 L1346 532 Q1416 472 1524 494 L1640 562 L1640 900 Z" fill="url(#mwCliffBg)"/>
+          <ellipse cx="1428" cy="466" rx="54" ry="24" fill="url(#mwBlossomBg)" opacity="0.82"/>
+          <rect x="1412" y="528" width="10" height="252" rx="5" fill="url(#mwWaterBg)" opacity="0.56"/>
+
+          <!-- Sweeping ancient blossom trunk arching dramatically over citadel -->
+          <path d="M1222 572 Q1348 446 1328 326 Q1310 214 1148 214 Q1026 214 996 312" fill="none" stroke="#221E2D" stroke-width="50" stroke-linecap="round"/>
+          <path d="M1222 572 Q1348 446 1328 326 Q1310 214 1148 214 Q1026 214 996 312" fill="none" stroke="#4D4A6B" stroke-width="18" stroke-linecap="round" opacity="0.40"/>
+          <path d="M1028 594 Q958 566 930 522" fill="none" stroke="#221E2D" stroke-width="20" stroke-linecap="round"/>
+
+          <!-- Luminous orchid-sakura cloud canopies -->
+          <g>
+            <path d="M948 262 Q944 202 1026 202 Q1068 140 1160 156 Q1242 132 1304 198 Q1366 202 1362 262 Z" fill="url(#mwBlossomBg)"/>
+            <path d="M844 402 Q832 358 894 358 Q928 316 994 346 Q1034 358 1014 402 Z" fill="url(#mwBlossomBg)" opacity="0.95"/>
+            <path d="M1240 394 Q1232 346 1310 342 Q1376 296 1442 354 Q1484 366 1460 406 Z" fill="url(#mwBlossomBg)" opacity="0.94"/>
+            <path d="M862 556 Q846 514 900 514 Q936 482 978 518 Q1010 530 986 560 Z" fill="url(#mwBlossomBg)" opacity="0.88"/>
+          </g>
+          <g fill="#FBE8FF" opacity="0.48">
+            <ellipse cx="1142" cy="186" rx="86" ry="15"/>
+            <ellipse cx="1338" cy="344" rx="54" ry="11"/>
+            <ellipse cx="944" cy="358" rx="38" ry="9"/>
+          </g>
+
+          <!-- Central cliff pedestal & animated twin cascading waterfalls -->
+          <path d="M936 900 L982 560 Q1046 524 1126 534 Q1204 524 1254 564 L1292 900 Z" fill="url(#mwCliffBg)"/>
+          <rect x="1040" y="554" width="24" height="310" rx="12" fill="url(#mwWaterBg)"/>
+          <line class="anim-waterfall" x1="1052" y1="554" x2="1052" y2="864" stroke="#FFFFFF" stroke-width="3.6" stroke-dasharray="16 14" opacity="0.72"/>
+          <rect x="1072" y="562" width="11" height="292" rx="5.5" fill="#E8F6FF" opacity="0.44"/>
+          <rect x="1162" y="554" width="28" height="316" rx="14" fill="url(#mwWaterBg)"/>
+          <line class="anim-waterfall-slow" x1="1176" y1="554" x2="1176" y2="870" stroke="#FFFFFF" stroke-width="4.2" stroke-dasharray="18 16" opacity="0.74"/>
+          <rect x="994" y="582" width="14" height="260" rx="7" fill="url(#mwWaterBg)" opacity="0.68"/>
+
+          <!-- Original tiered moonlit citadel keep -->
+          <g transform="translate(994,306) scale(1.92)">
+            <rect x="14" y="108" width="102" height="12" fill="#8E323B"/>
+            <rect x="12" y="104" width="106" height="4" fill="#B6464F"/>
+            <rect x="24" y="82" width="82" height="24" fill="#DCE5F2"/>
+            <g class="anim-pulse-glow" fill="#F0C872">
+              <rect x="32" y="88" width="8" height="10" rx="1"/><rect x="46" y="88" width="8" height="10" rx="1"/>
+              <rect x="61" y="88" width="8" height="10" rx="1"/><rect x="76" y="88" width="8" height="10" rx="1"/>
+              <rect x="90" y="88" width="8" height="10" rx="1"/>
+            </g>
+            <path d="M4 86 Q65 68 126 86 L116 74 Q65 60 14 74 Z" fill="#1F3468"/>
+            <path d="M4 86 Q65 68 126 86" fill="none" stroke="#9AC0EE" stroke-width="1.3" opacity="0.65"/>
+            <rect x="32" y="54" width="66" height="22" fill="#D2DDEF"/>
+            <g class="anim-pulse-glow" fill="#F0CF86">
+              <rect x="42" y="59" width="7" height="9" rx="1"/><rect x="54" y="59" width="7" height="9" rx="1"/>
+              <rect x="69" y="59" width="7" height="9" rx="1"/><rect x="81" y="59" width="7" height="9" rx="1"/>
+            </g>
+            <path d="M18 58 Q65 40 112 58 L102 46 Q65 32 28 46 Z" fill="#1D3163"/>
+            <rect x="42" y="30" width="46" height="18" fill="#E3ECF7"/>
+            <rect x="58" y="34" width="14" height="8" rx="1" fill="#F4D795"/>
+            <path d="M30 34 Q65 18 100 34 L88 22 Q65 12 42 22 Z" fill="#1A2B5A"/>
+            <path d="M44 20 L41 10 L48 16 Z" fill="#E2BE74"/>
+            <path d="M86 20 L89 10 L82 16 Z" fill="#E2BE74"/>
+            <rect x="44" y="18" width="42" height="2.4" fill="#E2BE74"/>
+          </g>
+
+          <rect x="840" y="620" width="560" height="280" fill="url(#mwMistBg)"/>
+
+          <!-- Foreground curved crimson bridge & gate posts -->
+          <path d="M824 858 Q1112 670 1408 858" fill="none" stroke="#8C3039" stroke-width="18" stroke-linecap="round"/>
+          <path d="M824 826 Q1112 638 1408 826" fill="none" stroke="#B64B56" stroke-width="5.5" stroke-linecap="round"/>
+          <rect x="804" y="672" width="18" height="228" fill="#151C32"/>
+          <path d="M784 672 Q824 656 864 672 L856 686 Q824 676 792 686 Z" fill="#8C3039"/>
+          <rect x="1402" y="672" width="18" height="228" fill="#151C32"/>
+          <path d="M1362 672 Q1402 656 1442 672 L1434 686 Q1402 676 1370 686 Z" fill="#8C3039"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Directional readability scrims (keeps Name crisp, fades softly downward) -->
+    <div class="hero-backdrop-scrim" aria-hidden="true"></div>
+  </div>
+
+  <!-- Subtle full-viewport calm ambient petals (in front of portrait backdrop!) -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#intro" class="brand" aria-label="Home">
+        <span class="brand-sigil" id="brandSigil" aria-hidden="true"></span>
+        <span class="brand-name" id="brandName">Your Name</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#intro" data-nav="intro" class="active">01 Intro</a>
+        <a href="#work" data-nav="work">02 Work</a>
+        <a href="#credentials" data-nav="credentials">03 Badges</a>
+        <a href="#toolkit" data-nav="toolkit">04 Toolkit</a>
+        <a href="#career" data-nav="career">05 Career</a>
+        <a href="#contact" data-nav="contact">06 Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill" id="motionToggle" aria-pressed="true" aria-label="Toggle calm ambient motion" title="Toggle ambient motion">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+            <path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/>
+          </svg>
+          <span class="pill-text" id="motionLabel">Calm</span>
+        </button>
+
+        <button type="button" class="icon-pill theme-toggle" id="themeToggle" aria-label="Switch between light and dark theme" title="Switch Light / Dark mode">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          <span class="pill-text" id="themeLabel">Night</span>
+        </button>
+
+        <button type="button" class="btn-header-cv" id="openResumeBtnTop">
+          <span>Resume</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <!-- 01 · HERO / INTRODUCTION (art extends full-bleed behind petals & text) -->
+    <section class="hero section-spy" id="intro" aria-label="Introduction">
+      <div class="hero-copy">
+        <div class="eyebrow" id="heroEyebrow">01 · Introduction</div>
+        <h1 class="hero-name" id="heroName">Your Name</h1>
+        <p class="hero-role" id="heroRole">Software Engineer &amp; Calm Systems Builder</p>
+        <p class="hero-summary" id="heroSummary"></p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" id="openResumeBtnHero">View Printable Resume</button>
+          <a class="link-underline" id="heroGithubLink" href="#" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="link-underline" id="heroLinkedinLink" href="#" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="link-underline" id="heroKaggleLink" href="#" target="_blank" rel="noopener noreferrer">Kaggle <span aria-hidden="true">↗</span></a>
+          <a class="link-underline" id="heroCredlyLink" href="#" target="_blank" rel="noopener noreferrer">Credly <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="hero-stats" id="heroStats" aria-label="Quick highlights"></div>
+      </div>
+    </section>
+
+    <!-- 02 · SELECTED WORK & KAGGLE SPOTLIGHT (100% verified real projects first!) -->
+    <section class="section section-spy" id="work" aria-labelledby="workHeading">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-eyebrow">02 · Selected Work</span>
+          <h2 id="workHeading" class="section-title">Projects &amp; Kaggle Highlights</h2>
+        </div>
+        <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects"></div>
+      </div>
+
+      <div id="featuredProjectSlot" class="reveal"></div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- 03 · VERIFIED CERTIFICATIONS & KAGGLE SNAPSHOT -->
+    <section class="section section-spy" id="credentials" aria-labelledby="credHeading">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-eyebrow">03 · Credentials &amp; Profiles</span>
+          <h2 id="credHeading" class="section-title">Verified Certifications</h2>
+        </div>
+        <a class="link-underline" id="credlyProfileLink" href="#" target="_blank" rel="noopener noreferrer">All badges on Credly ↗</a>
+      </div>
+
+      <div class="certs-grid" id="certsGrid"></div>
+      <div class="kaggle-strip reveal" id="kaggleStrip"></div>
+    </section>
+
+    <!-- 04 · TOOLKIT & SKILLS -->
+    <section class="section section-spy" id="toolkit" aria-labelledby="toolkitHeading">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-eyebrow">04 · Toolkit &amp; Stack</span>
+          <h2 id="toolkitHeading" class="section-title">Craft &amp; Technical Stack</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- 05 · CAREER & EDUCATION LEDGER -->
+    <section class="section section-spy" id="career" aria-labelledby="expHeading">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-eyebrow">05 · Experience Ledger</span>
+          <h2 id="expHeading" class="section-title">Career &amp; Education</h2>
+        </div>
+        <button type="button" class="link-underline" id="openResumeBtnSection">Printable CV view ↗</button>
+      </div>
+
+      <div class="ledger-grid">
+        <div class="ledger-list reveal" id="experienceList"></div>
+
+        <aside class="edu-panel reveal">
+          <div class="panel-label">About &amp; Focus</div>
+          <p class="about-text" id="aboutExtended"></p>
+
+          <div class="divider-gold"></div>
+
+          <div class="panel-label">Education</div>
+          <div id="educationList"></div>
+
+          <div class="live-meta">
+            <div>
+              <span class="meta-k">Local Time</span>
+              <span class="meta-v mono" id="liveClock">--:--:--</span>
+            </div>
+            <div>
+              <span class="meta-k">Status</span>
+              <span class="meta-v" id="availabilityTag">Open</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 06 · CONNECT / FOOTER -->
+    <section class="section section-spy contact-section" id="contact" aria-labelledby="contactHeading">
+      <div class="contact-card reveal">
+        <div>
+          <span class="section-eyebrow">06 · Connect</span>
+          <h2 id="contactHeading" class="contact-title">Let's build something calm and enduring.</h2>
+          <p class="contact-sub" id="contactSub">Open to AI/ML, Backend &amp; MLOps internships, engineering roles, or thoughtful collaborations.</p>
+          <p class="theme-quote" id="themeQuote"></p>
+        </div>
+
+        <div class="contact-actions">
+          <button type="button" class="btn-primary" id="copyEmailBtn">
+            <span id="contactEmailText">vivekrock034@gmail.com</span>
+            <span aria-hidden="true" class="copy-hint">· Copy</span>
+          </button>
+          <div class="contact-links">
+            <a class="btn-ghost" id="contactGithub" href="#" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn-ghost" id="contactLinkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn-ghost" id="contactKaggle" href="#" target="_blank" rel="noopener noreferrer">Kaggle ↗</a>
+            <a class="btn-ghost" id="contactCredly" href="#" target="_blank" rel="noopener noreferrer">Credly ↗</a>
+            <button type="button" class="btn-ghost" id="openResumeBtnFooter">Resume PDF ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span id="footerCopy">© 2026 Your Name</span>
+      <span class="footer-theme-note">Frieren Misty Sanctuary (Light) ↔ Moonlit Blossom Citadel (Dark)</span>
+    </div>
+  </footer>
+
+  <!-- Mobile & WebView Floating Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <a href="#intro" data-nav="intro" class="active">Intro</a>
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#credentials" data-nav="credentials">Badges</a>
+    <a href="#toolkit" data-nav="toolkit">Stack</a>
+    <button type="button" id="openResumeBtnMobile">CV</button>
+  </nav>
+
+  <!-- Project Detail Modal / Mobile Sheet -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projModalTitle" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="section-eyebrow" id="projModalMeta">Project</span>
+          <h3 class="modal-title" id="projModalTitle">Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close project details">×</button>
+      </div>
+      <div id="projModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ATS-Clean Printable Resume Preview Modal -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" hidden>
+    <div class="modal-sheet modal-sheet-wide">
+      <div class="modal-head">
+        <div>
+          <span class="section-eyebrow">Recruiter-Ready Single-Page Format</span>
+          <h3 class="modal-title" id="resumeModalTitle">Resume Preview</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close resume preview">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="resume-toolbar">
+          <button type="button" class="btn-primary" id="printResumeBtn">Print / Save as PDF</button>
+          <a class="btn-ghost" id="directPdfLink" href="#" download hidden>Download PDF File ↓</a>
+        </div>
+        <div class="printable-cv" id="printableCv"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calm Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/profile.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
