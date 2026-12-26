@@ -1483,6 +1483,8 @@ body.motion-paused .anim-waterfall-slow {
     right: auto;
     top: calc(var(--header-h) - 12px);
     bottom: auto;
+    width: calc(43vh * 16 / 9);
+    height: 43vh;
     width: calc(43svh * 16 / 9);
     height: 43svh;
     transform: translate3d(-71%, 0, 0);
