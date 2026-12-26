@@ -1474,6 +1474,31 @@ body.motion-paused .anim-waterfall-slow {
         rgb(var(--backdrop-fade-bg-rgb)) 100%
       );
   }
+  /* Mobile Dark Mode only: frame Moonlit Blossom Citadel & moon upper-center above hero text */
+  .backdrop-dark {
+    background: linear-gradient(to bottom, #081332 0%, #081332 14%, #0b132b 50%, #0b132b 100%);
+  }
+  .backdrop-dark .backdrop-svg {
+    left: 50%;
+    right: auto;
+    top: calc(var(--header-h) - 12px);
+    bottom: auto;
+    width: calc(43svh * 16 / 9);
+    height: 43svh;
+    transform: translate3d(-71%, 0, 0);
+  }
+  html[data-theme="dark"] .hero-backdrop-scrim {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(11, 19, 43, 0.08) 0%,
+        rgba(11, 19, 43, 0.02) 22%,
+        rgba(11, 19, 43, 0.56) 35%,
+        rgba(11, 19, 43, 0.92) 45%,
+        rgba(11, 19, 43, 0.99) 56%,
+        rgb(11, 19, 43) 72%
+      );
+  }
   .header-inner { padding: 0 16px; }
   .pill-text { display: none; }
   .icon-pill { padding: 0 10px; height: 34px; }
