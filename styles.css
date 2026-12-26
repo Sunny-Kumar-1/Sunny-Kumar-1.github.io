@@ -77,11 +77,10 @@ html[data-theme="dark"] {
 
   /* Tunable Portrait Backdrop Controls (easy to modify for desktop & mobile) */
   --backdrop-opacity: 1;
-  --backdrop-fade: 1;
-  --backdrop-height: 100dvh;
-  --mobile-backdrop-height: 62dvh;
-  --mobile-backdrop-width: 195vw;
-  --mobile-backdrop-right: -12vw;
+  --backdrop-height: 100lvh;
+  --mobile-backdrop-height: min(118svh, 1020px);
+  --mobile-backdrop-width: 196vw;
+  --mobile-backdrop-right: 0vw;
   --backdrop-fade-bg-rgb: 250, 251, 251;
 }
 
@@ -157,20 +156,25 @@ a:focus-visible {
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
-  opacity: calc(var(--backdrop-opacity) * var(--backdrop-fade));
-  transition: opacity 0.14s ease-out;
+  opacity: var(--backdrop-opacity);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: strict;
   will-change: opacity;
 }
 
 .hero-backdrop-inner {
   position: absolute;
   inset: 0;
+  transform: translate3d(0, 0, 0);
 }
 
 .backdrop-scene {
   position: absolute;
   inset: 0;
-  transition: opacity 0.65s ease;
+  transition: opacity 0.55s ease;
+  will-change: opacity;
 }
 
 .backdrop-svg {
@@ -185,6 +189,16 @@ html[data-theme="light"] .backdrop-light { opacity: 1; }
 html[data-theme="light"] .backdrop-dark { opacity: 0; }
 html[data-theme="dark"] .backdrop-light { opacity: 0; }
 html[data-theme="dark"] .backdrop-dark { opacity: 1; }
+
+/* Pause heavy SVG animations cleanly once scrolled past hero */
+.hero-backdrop.is-hidden .anim-spin-sigil,
+.hero-backdrop.is-hidden .anim-pulse-glow,
+.hero-backdrop.is-hidden .anim-drift-slow,
+.hero-backdrop.is-hidden .anim-drift-rev,
+.hero-backdrop.is-hidden .anim-waterfall,
+.hero-backdrop.is-hidden .anim-waterfall-slow {
+  animation-play-state: paused !important;
+}
 
 /* Directional scrim: keeps left Name section razor-sharp & melts bottom edge seamlessly */
 .hero-backdrop-scrim {
@@ -213,12 +227,14 @@ html[data-theme="dark"] .backdrop-dark { opacity: 1; }
 /* ---- Calm ambient particle canvas (z-index: 1 — floats IN FRONT of backdrop!) ---- */
 #ambientCanvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 100lvh;
   pointer-events: none;
   z-index: 1;
   opacity: var(--ambient-opacity);
+  transform: translate3d(0, 0, 0);
   transition: opacity 0.45s ease;
 }
 
@@ -1389,24 +1405,40 @@ body.motion-paused .anim-waterfall-slow {
 /* ---- Responsive Breakpoints (Tablet / Mobile / WebView) ---- */
 @media (max-width: 960px) {
   .desktop-nav { display: none; }
-  .hero { min-height: 76dvh; padding: 38px 0 44px; align-items: flex-end; }
-  .hero-backdrop { height: var(--mobile-backdrop-height); }
+  /* Use position:absolute on mobile so the backdrop SLIDES natively 1:1 with the page at 60/120fps
+     (zero URL-bar dvh jumps, zero WebView fixed-layer lag, seamless continuous gradient dissolve) */
+  .hero { min-height: 76svh; padding: 38px 0 44px; align-items: flex-end; }
+  .hero-backdrop {
+    position: absolute;
+    height: var(--mobile-backdrop-height);
+    opacity: var(--backdrop-opacity) !important;
+    will-change: auto;
+  }
+  /* Lighter blur & promoted compositor layers for silky mobile scrolling */
+  .site-header {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translate3d(0, 0, 0);
+  }
   /* Frame right-anchored focal portrait gracefully behind mobile hero (easy to tune via vars) */
   .backdrop-svg {
     left: auto;
     right: var(--mobile-backdrop-right);
     width: var(--mobile-backdrop-width);
-    height: 100%;
+    height: min(64svh, 580px);
+    top: 0;
+    bottom: auto;
   }
   .hero-backdrop-scrim {
     background:
       linear-gradient(
         to bottom,
-        rgba(var(--backdrop-fade-bg-rgb), 0.04) 0%,
-        rgba(var(--backdrop-fade-bg-rgb), 0.14) 30%,
-        rgba(var(--backdrop-fade-bg-rgb), 0.66) 58%,
-        rgba(var(--backdrop-fade-bg-rgb), 0.94) 82%,
-        rgb(var(--backdrop-fade-bg-rgb)) 100%
+        rgba(var(--backdrop-fade-bg-rgb), 0.02) 0%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.12) 18%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.62) 34%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.90) 48%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.98) 66%,
+        rgb(var(--backdrop-fade-bg-rgb)) 88%
       );
   }
   .ledger-grid { grid-template-columns: 1fr; }
@@ -1422,7 +1454,7 @@ body.motion-paused .anim-waterfall-slow {
 @media (max-width: 640px) {
   :root {
     --header-h: 60px;
-    --mobile-backdrop-height: 62dvh;
+    --mobile-backdrop-height: min(118svh, 1020px);
     --mobile-backdrop-width: 196vw;
     --mobile-backdrop-right: 0vw;
   }
@@ -1431,7 +1463,7 @@ body.motion-paused .anim-waterfall-slow {
   .icon-pill { padding: 0 10px; height: 34px; }
   .btn-header-cv { display: none; }
   .container { padding: 0 18px 24px; }
-  .hero { min-height: calc(100dvh - var(--header-h) - 72px); padding: 140px 0 28px; align-items: flex-end; }
+  .hero { min-height: min(calc(100svh - var(--header-h) - 72px), 780px); padding: 140px 0 28px; align-items: flex-end; }
   .hero-name { font-size: 40px; margin-bottom: 10px; }
   .hero-role { margin-bottom: 12px; }
   .hero-summary { font-size: 14px; line-height: 1.64; margin-bottom: 20px; }
@@ -1448,7 +1480,7 @@ body.motion-paused .anim-waterfall-slow {
   .site-footer { padding: 20px 18px calc(92px + env(safe-area-inset-bottom)); }
   .toast { bottom: calc(82px + env(safe-area-inset-bottom)); }
 
-  /* Floating Mobile/WebView Bottom Nav */
+  /* Floating Mobile/WebView Bottom Nav (lighter blur + GPU layer for smooth 60/120fps scroll) */
   .mobile-bottom-nav {
     position: fixed;
     left: 14px;
@@ -1461,10 +1493,11 @@ body.motion-paused .anim-waterfall-slow {
     padding: 9px 10px;
     border-radius: 999px;
     background: var(--header-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translate3d(0, 0, 0);
     border: 1px solid var(--gold-soft);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
   }
   .mobile-bottom-nav a,
   .mobile-bottom-nav button {
