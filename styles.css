@@ -32,7 +32,7 @@ html[data-theme="light"] {
   --backdrop: rgba(20, 30, 36, 0.52);
   --dot-color: #5e8990;
   --ambient-opacity: 0.9;
-  --bg-gradient: radial-gradient(circle at 12% 4%, rgba(220, 232, 236, 0.55) 0%, rgba(250, 251, 251, 0) 48%);
+  --bg-gradient: none;
 }
 
 html[data-theme="dark"] {
@@ -63,9 +63,7 @@ html[data-theme="dark"] {
   --backdrop: rgba(4, 8, 20, 0.72);
   --dot-color: #7fbce6;
   --ambient-opacity: 1;
-  --bg-gradient:
-    radial-gradient(circle at 82% 8%, rgba(45, 85, 164, 0.34) 0%, rgba(11, 19, 43, 0) 44%),
-    radial-gradient(circle at 12% 32%, rgba(207, 160, 232, 0.08) 0%, rgba(11, 19, 43, 0) 38%);
+  --bg-gradient: none;
 }
 
 :root {
@@ -78,7 +76,6 @@ html[data-theme="dark"] {
   /* Tunable Portrait Backdrop Controls (easy to modify for desktop & mobile) */
   --backdrop-opacity: 1;
   --backdrop-height: 100lvh;
-  --mobile-backdrop-height: min(118svh, 1020px);
   --mobile-backdrop-width: 196vw;
   --mobile-backdrop-right: 0vw;
   --backdrop-fade-bg-rgb: 250, 251, 251;
@@ -106,10 +103,9 @@ html {
 body {
   font-family: var(--font-body);
   background-color: var(--bg);
-  background-image: var(--bg-gradient);
   color: var(--ink);
   line-height: 1.6;
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -1405,40 +1401,41 @@ body.motion-paused .anim-waterfall-slow {
 /* ---- Responsive Breakpoints (Tablet / Mobile / WebView) ---- */
 @media (max-width: 960px) {
   .desktop-nav { display: none; }
-  /* Use position:absolute on mobile so the backdrop SLIDES natively 1:1 with the page at 60/120fps
-     (zero URL-bar dvh jumps, zero WebView fixed-layer lag, seamless continuous gradient dissolve) */
+  /* Keep backdrop fixed & smoothly dissolving via GPU opacity (zero URL-bar dvh jump,
+     zero <html> CSS-var thrashing, no harsh bottom edge cutoff across Selected Work) */
   .hero { min-height: 76svh; padding: 38px 0 44px; align-items: flex-end; }
-  .hero-backdrop {
-    position: absolute;
-    height: var(--mobile-backdrop-height);
-    opacity: var(--backdrop-opacity) !important;
-    will-change: auto;
-  }
   /* Lighter blur & promoted compositor layers for silky mobile scrolling */
   .site-header {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     transform: translate3d(0, 0, 0);
   }
-  /* Frame right-anchored focal portrait gracefully behind mobile hero (easy to tune via vars) */
+  /* Tablet / narrow-desktop framing: keep full height + readable left/bottom scrim */
   .backdrop-svg {
     left: auto;
-    right: var(--mobile-backdrop-right);
-    width: var(--mobile-backdrop-width);
-    height: min(64svh, 580px);
+    right: 0;
+    width: 145vw;
+    height: 100%;
     top: 0;
-    bottom: auto;
+    bottom: 0;
   }
   .hero-backdrop-scrim {
     background:
       linear-gradient(
+        to right,
+        rgba(var(--backdrop-fade-bg-rgb), 0.92) 0%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.80) 34%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.42) 60%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.14) 84%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.08) 100%
+      ),
+      linear-gradient(
         to bottom,
-        rgba(var(--backdrop-fade-bg-rgb), 0.02) 0%,
-        rgba(var(--backdrop-fade-bg-rgb), 0.12) 18%,
-        rgba(var(--backdrop-fade-bg-rgb), 0.62) 34%,
-        rgba(var(--backdrop-fade-bg-rgb), 0.90) 48%,
-        rgba(var(--backdrop-fade-bg-rgb), 0.98) 66%,
-        rgb(var(--backdrop-fade-bg-rgb)) 88%
+        rgba(var(--backdrop-fade-bg-rgb), 0.18) 0%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.06) 24%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.18) 54%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.78) 80%,
+        rgb(var(--backdrop-fade-bg-rgb)) 100%
       );
   }
   .ledger-grid { grid-template-columns: 1fr; }
@@ -1454,9 +1451,28 @@ body.motion-paused .anim-waterfall-slow {
 @media (max-width: 640px) {
   :root {
     --header-h: 60px;
-    --mobile-backdrop-height: min(118svh, 1020px);
     --mobile-backdrop-width: 196vw;
     --mobile-backdrop-right: 0vw;
+  }
+  .backdrop-svg {
+    left: auto;
+    right: var(--mobile-backdrop-right);
+    width: var(--mobile-backdrop-width);
+    height: 100%;
+    top: 0;
+    bottom: 0;
+  }
+  .hero-backdrop-scrim {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(var(--backdrop-fade-bg-rgb), 0.12) 0%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.22) 26%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.76) 46%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.94) 64%,
+        rgba(var(--backdrop-fade-bg-rgb), 0.98) 80%,
+        rgb(var(--backdrop-fade-bg-rgb)) 100%
+      );
   }
   .header-inner { padding: 0 16px; }
   .pill-text { display: none; }
