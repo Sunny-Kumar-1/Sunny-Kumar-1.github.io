@@ -1474,20 +1474,20 @@ body.motion-paused .anim-waterfall-slow {
         rgb(var(--backdrop-fade-bg-rgb)) 100%
       );
   }
-  /* Mobile Dark Mode only: frame Moonlit Blossom Citadel & moon upper-center above hero text */
+  /* Mobile Dark Mode only: frame Moonlit Blossom Citadel & moon upper-center with zero side strip */
   .backdrop-dark {
-    background: linear-gradient(to bottom, #081332 0%, #081332 14%, #0b132b 50%, #0b132b 100%);
+    background: linear-gradient(to bottom, #081332 0%, #081332 14%, #0b132b 52%, #0b132b 100%);
   }
   .backdrop-dark .backdrop-svg {
     left: 50%;
     right: auto;
     top: calc(var(--header-h) - 12px);
     bottom: auto;
-    width: calc(43vh * 16 / 9);
-    height: 43vh;
-    width: calc(43svh * 16 / 9);
-    height: 43svh;
-    transform: translate3d(-71%, 0, 0);
+    width: max(calc(43vh * 16 / 9), 170vw);
+    height: max(43vh, 95.625vw);
+    width: max(calc(43svh * 16 / 9), 170vw);
+    height: max(43svh, 95.625vw);
+    transform: translate3d(-69%, 0, 0);
   }
   html[data-theme="dark"] .hero-backdrop-scrim {
     background:
