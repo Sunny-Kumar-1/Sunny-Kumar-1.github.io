@@ -689,10 +689,6 @@
   const progressBarEl = $("scrollProgress");
   let stableViewportH = window.innerHeight || 800;
 
-  function isMobileLayout() {
-    return window.innerWidth <= 960;
-  }
-
   function updateScrollEffects() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -701,16 +697,9 @@
 
     if (!backdropEl) return;
 
-    if (isMobileLayout()) {
-      // Mobile: backdrop uses position:absolute to slide natively 1:1 with the page at 60/120fps.
-      // Only toggle animation pause once scrolled well past the hero to save battery & GPU.
-      backdropEl.style.opacity = "";
-      backdropEl.classList.toggle("is-hidden", scrollTop > stableViewportH * 1.25);
-      return;
-    }
-
-    // Desktop: smoothstep fade directly on the GPU-promoted backdrop element (zero style recalc on <html>)
-    const fadeRange = Math.max(stableViewportH * 1.15, 560);
+    // Desktop & mobile: smoothstep fade directly on the fixed GPU-promoted backdrop element
+    // (zero style recalc on <html>, no CSS transition fighting scroll, pauses SVGs once dissolved)
+    const fadeRange = Math.max(stableViewportH * 1.15, 620);
     const t = Math.max(0, Math.min(1, scrollTop / fadeRange));
     const eased = t * t * (3 - 2 * t);
     const fadeVal = Math.max(0, 1 - eased);
