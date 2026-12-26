@@ -614,25 +614,38 @@
     }
   }
 
-  /* ---- Calm Ambient Particle Engine ---- */
+  /* ---- Calm Ambient Particle Engine (mobile-optimized, no URL-bar reset flicker) ---- */
   const canvas = $("ambientCanvas");
   const ctx = canvas.getContext("2d");
   let particles = [];
   let rafId = null;
+  let lastCanvasW = 0;
+  let canvasW = 0;
+  let canvasH = 0;
 
-  function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
+  function resizeCanvas(force = false) {
+    const nextW = window.innerWidth;
+    const nextH = window.innerHeight;
+    // Ignore mobile address-bar vertical-only height changes so petals never flash/reset mid-scroll
+    if (!force && lastCanvasW && Math.abs(nextW - lastCanvasW) < 12 && nextW <= 960) {
+      return;
+    }
+    lastCanvasW = nextW;
+    canvasW = nextW;
+    canvasH = nextH;
+    const isMobile = nextW <= 960;
+    const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.max(1, Math.round(nextW * dpr));
+    canvas.height = Math.max(1, Math.round(nextH * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function initParticles() {
-    resizeCanvas();
-    const count = window.innerWidth < 640 ? 14 : 26;
+    resizeCanvas(true);
+    const count = canvasW < 640 ? 12 : 24;
     particles = Array.from({ length: count }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
+      x: Math.random() * canvasW,
+      y: Math.random() * canvasH,
       r: 2 + Math.random() * 4.2,
       vx: (Math.random() - 0.35) * 0.42,
       vy: 0.2 + Math.random() * 0.4,
@@ -643,19 +656,19 @@
   }
 
   function drawFrame() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.clearRect(0, 0, canvasW, canvasH);
     if (motionEnabled && !document.hidden) {
       const isDark = getTheme() === "dark";
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy * 0.6;
         p.rot += p.vrot;
-        if (p.y > window.innerHeight + 16) {
+        if (p.y > canvasH + 16) {
           p.y = -12;
-          p.x = Math.random() * window.innerWidth;
+          p.x = Math.random() * canvasW;
         }
-        if (p.x > window.innerWidth + 16) p.x = -12;
-        if (p.x < -16) p.x = window.innerWidth + 12;
+        if (p.x > canvasW + 16) p.x = -12;
+        if (p.x < -16) p.x = canvasW + 12;
 
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -671,22 +684,38 @@
     rafId = requestAnimationFrame(drawFrame);
   }
 
-  /* ---- Scroll Progress & Slow Backdrop Dissolve (position stays locked!) ---- */
+  /* ---- Scroll Progress & Silky GPU Backdrop Handling (no <html> CSS var thrashing!) ---- */
+  const backdropEl = $("heroBackdrop");
+  const progressBarEl = $("scrollProgress");
+  let stableViewportH = window.innerHeight || 800;
+
+  function isMobileLayout() {
+    return window.innerWidth <= 960;
+  }
+
   function updateScrollEffects() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docH > 0 ? Math.min(100, (scrollTop / docH) * 100) : 0;
-    const bar = $("scrollProgress");
-    if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+    if (progressBarEl) progressBarEl.style.width = `${pct.toFixed(1)}%`;
 
-    // Smoothstep slow dissolve of fixed full-bleed portrait backdrop as user scrolls down
-    const fadeRange = Math.max(window.innerHeight * 0.92, 420);
+    if (!backdropEl) return;
+
+    if (isMobileLayout()) {
+      // Mobile: backdrop uses position:absolute to slide natively 1:1 with the page at 60/120fps.
+      // Only toggle animation pause once scrolled well past the hero to save battery & GPU.
+      backdropEl.style.opacity = "";
+      backdropEl.classList.toggle("is-hidden", scrollTop > stableViewportH * 1.25);
+      return;
+    }
+
+    // Desktop: smoothstep fade directly on the GPU-promoted backdrop element (zero style recalc on <html>)
+    const fadeRange = Math.max(stableViewportH * 1.15, 560);
     const t = Math.max(0, Math.min(1, scrollTop / fadeRange));
     const eased = t * t * (3 - 2 * t);
     const fadeVal = Math.max(0, 1 - eased);
-    document.documentElement.style.setProperty("--backdrop-fade", fadeVal.toFixed(3));
-    const backdrop = $("heroBackdrop");
-    if (backdrop) backdrop.style.opacity = fadeVal.toFixed(3);
+    backdropEl.style.opacity = fadeVal.toFixed(3);
+    backdropEl.classList.toggle("is-hidden", fadeVal <= 0.02);
   }
 
   let scrollTicking = false;
@@ -794,7 +823,10 @@
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", () => {
-      resizeCanvas();
+      if (Math.abs(window.innerWidth - lastCanvasW) >= 12 || window.innerWidth > 960) {
+        stableViewportH = window.innerHeight || stableViewportH;
+      }
+      resizeCanvas(false);
       updateScrollEffects();
     }, { passive: true });
     document.addEventListener("visibilitychange", () => {
